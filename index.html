@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>赵逸天 - 个人主页</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #030712;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+
+    /* 粒子背景 */
+    #particles-js {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    /* 容器 */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* 3D滚动视差 */
+    section {
+      opacity: 0;
+      transform: translateY(50px) rotateX(10deg);
+      transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    section.show {
+      opacity: 1;
+      transform: translateY(0) rotateX(0);
+    }
+
+    /* 头部霓虹 */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      padding: 60px 0;
+    }
+
+    .name {
+      font-size: 68px;
+      font-weight: 700;
+      background: linear-gradient(90deg, #00ccff, #0066ff, #9933ff, #ff33cc);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: neon-flow 4s infinite alternate;
+      margin-bottom: 16px;
+      letter-spacing: 2px;
+    }
+
+    @keyframes neon-flow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    .info-bar {
+      font-size: 18px;
+      color: #94a3b8;
+      margin-bottom: 12px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 30px;
+    }
+
+    .tag {
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: rgba(0, 102, 255, 0.1);
+      color: #00ccff;
+      border: 1px solid rgba(0, 153, 255, 0.4);
+      font-size: 14px;
+      backdrop-filter: blur(4px);
+      transition: 0.3s;
+    }
+
+    .tag:hover {
+      border-color: #00ccff;
+      box-shadow: 0 0 12px #00ccff66;
+    }
+
+    /* 模块标题 */
+    .section-title {
+      font-size: 28px;
+      margin: 50px 0 30px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #f1f5f9;
+    }
+
+    .section-title::before {
+      content: "▌";
+      color: #0099ff;
+      font-weight: bold;
+    }
+
+    /* 霓虹卡片 */
+    .card {
+      background: rgba(10, 15, 25, 0.85);
+      border-radius: 18px;
+      padding: 30px;
+      margin-bottom: 22px;
+      border: 1px solid #1e293b;
+      backdrop-filter: blur(8px);
+      position: relative;
+      overflow: hidden;
+      transition: 0.4s;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(0, 102, 255, 0.08), transparent);
+      transition: 0.6s;
+    }
+
+    .card:hover::before {
+      left: 100%;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: #0099ff;
+      box-shadow: 0 0 30px rgba(0, 102, 255, 0.15);
+    }
+
+    .card h3 {
+      font-size: 20px;
+      margin-bottom: 6px;
+      color: #e2e8f0;
+    }
+
+    .company {
+      color: #00ccff;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .time {
+      color: #64748b;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .card ul {
+      padding-left: 22px;
+      line-height: 1.8;
+      color: #cbd5e1;
+    }
+
+    .card li {
+      margin-bottom: 6px;
+    }
+
+    /* 技能网格 */
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .skill-item {
+      background: rgba(10, 15, 25, 0.85);
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+      color: #00ccff;
+      transition: 0.3s;
+    }
+
+    .skill-item:hover {
+      border-color: #0099ff;
+      box-shadow: 0 0 16px rgba(0, 102, 255, 0.15);
+    }
+
+    /* 底部 */
+    .footer {
+      padding: 50px 0;
+      text-align: center;
+      color: #64748b;
+      border-top: 1px solid #1e293b;
+      margin-top: 60px;
+    }
+
+    @media (max-width:768px) {
+      .name { font-size: 40px; }
+      .skill-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 粒子背景 -->
+  <div id="particles-js"></div>
+
+  <!-- 头部 -->
+  <section class="hero">
+    <div class="container">
+      <h1 class="name">赵逸天</h1>
+      <div class="info-bar">电话：15722899986 | 邮箱：708960018@qq.com | 南京 雨花台区</div>
+      <div class="info-bar">工作年限：2年 | 期望城市：南京 | 期望方向：大模型方向 | 期望薪资：18k</div>
+      <div class="tags">
+        <span class="tag">Java全栈</span>
+        <span class="tag">大模型应用落地</span>
+        <span class="tag">智能体开发</span>
+        <span class="tag">提示词工程</span>
+        <span class="tag">知识库构建</span>
+        <span class="tag">MaaS平台</span>
+        <span class="tag">ChatBI</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 个人简介 -->
+  <section>
+    <div class="container">
+      <div class="section-title">个人简介</div>
+      <div class="card">
+        具备 Java 全栈开发经验,深耕企业级业务系统搭建,擅长前后端协同开发､大模型应用落地及插件生态构建｡熟悉数据标注与模型训练全流程,能将算法思维与工程实践结合,高效解决复杂业务问题｡专注于智能体开发､大模型应用优化(提示词工程､知识库构建)等方向,追求技术创新与业务价值的深度融合｡具备优秀的组织协调能力与团队协作意识,期待在南京地区寻求 Java 开发相关岗位,助力企业数字化转型与技术升级｡
+      </div>
+    </div>
+  </section>
+
+  <!-- 教育背景 -->
+  <section>
+    <div class="container">
+      <div class="section-title">教育背景</div>
+      <div class="card">
+        <h3>南京邮电大学 - 学士学位</h3>
+        <div class="time">毕业时间：2024.6</div>
+        <ul>
+          <li>专业排名：前30%</li>
+          <li>主修课程：Java､数据结构与算法､JavaWeb､html､软件测试､软件工程</li>
+          <li>社团背景：校团委组织部部长，组织开展校级多项活动，例如入团仪式，1213国家公祭日等活动</li>
+          <li>获奖：优秀团干､社会工作积极分子等</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 工作经历 -->
+  <section>
+    <div class="container">
+      <div class="section-title">工作经历</div>
+
+      <div class="card">
+        <h3>人工智能开发工程师</h3>
+        <div class="company">亚信科技</div>
+        <div class="time">2025.12 - 至今</div>
+        <ul>
+          <li>maas平台：完成智能标注模块的开发:使用大模型进行文本标注,然后对标注结果是用大模型进行评分与归类,数据回湖持久化保存优质数据,以完成客户画像等需求｡</li>
+          <li>可信数据空间dataflux：使用大模型辅助完成多个功能模块的前后端开发｡</li>
+          <li>智能取数chatBI：通过使用大模型进行取数操作,使用大模型识别用户语义以及相关条件,使用大模型进行生成sql进行取数操作,对于错误的sql添加检查机制实现流程自动修复以达到准确取数的目的｡同时结合知识库存储相关业务知识以帮助大模型更好的理解用户语义和提取相关条件值｡</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Java开发工程师</h3>
+        <div class="company">浩鲸云计算科技股份有限公司</div>
+        <div class="time">2024.7 - 2025.12</div>
+        <ul>
+          <li>前端开发：设计编写一些系统页面</li>
+          <li>后端开发：常用的增删改查功能｡大量数据导入导出功能:导出操作日志等,通过使用多线程或者定时任务方式实现多维度数据高效处理,提升运维数据管理效率｡</li>
+          <li>智能体节点开发：智能体切换节点,在识别用户意图后进行智能体无缝切换功能,简化用户操作,提高可用性｡</li>
+          <li>使用tts实现文本语音互转功能开发,实现可通过语音输入以及回复语音朗读功能｡</li>
+          <li>markdown文本转换word/excel文件功能开发｡echarts图表节点开发｡</li>
+          <li>插件开发：百度翻译插件､数据转换插件等｡</li>
+          <li>大模型使用方向：慢SQL治理工具平台,采集日志统计慢SQL数据,实现对SQL的监控｡对于慢SQL使用大模型提供治理意见｡基于智能体工作流开发对话式业务操作模块,实现用户通过自然语言交互完成业务办理,简化操作流程｡提示词工程与知识库:通过编写提示词提高大模型回复的准确度,深耕提示词工程,通过精准提示词设计提升大模型回复准确率以及知识库相关知识匹配,优化人机交互效果｡</li>
+          <li>大量代码问题的修改：前端老代码不符合公司现有编码规范,且可能存在于法问题,通过使用cursor､eslint插件､公司代码检查工具等进行代码规范整改,日均处理十万行代码问题｡另外使用大模型进行后端代码单元测试覆盖率提升实现､SQL语句对于国产数据库快速适配实现等｡</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>数据标注/模型训练师</h3>
+        <div class="company">华苏科技有限公司</div>
+        <div class="time">2021.12 - 2022.3</div>
+        <ul>
+          <li>完成数据扩充､数据清洗､数据标注､数据训练､结果总结的工作</li>
+          <li>实现yolo模型所需要的数据集的采集与训练工作｡通过爬虫爬取数据,对样本集使用脚本进行扩充,对于训练结果进行分析总结,与算法工程师配合完成目标识别等任务的开发/优化｡</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 技能 -->
+  <section>
+    <div class="container">
+      <div class="section-title">技能</div>
+      <div class="skill-grid">
+        <div class="skill-item">全国计算机二级</div>
+        <div class="skill-item">英语四级</div>
+        <div class="skill-item">web职业技能证书</div>
+        <div class="skill-item">Java全栈开发</div>
+        <div class="skill-item">大模型应用落地</div>
+        <div class="skill-item">智能体开发</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 底部 -->
+  <footer class="footer">
+    <div class="container">© 2026 赵逸天 | 大模型方向 & Java全栈开发工程师</div>
+  </footer>
+
+  <!-- 粒子JS -->
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  <script>
+    // 粒子背景
+    particlesJS("particles-js", {
+      particles: {
+        number: { value: 80 },
+        color: { value: "#0099ff" },
+        shape: { type: "circle" },
+        opacity: { value: 0.4 },
+        size: { value: 2 },
+        line_linked: {
+          enable: true,
+          distance: 120,
+          color: "#0066ff",
+          opacity: 0.2,
+          width: 1
+        },
+        move: {
+          enable: true,
+          speed: 0.8,
+          direction: "none",
+          straight: false
+        }
+      },
+      interactivity: {
+        detect_on: "canvas",
+        events: {
+          onhover: { enable: true, mode: "grab" },
+          onclick: { enable: true, mode: "push" }
+        }
+      },
+      retina_detect: true
+    });
+
+    // 3D滚动视差动画
+    const sections = document.querySelectorAll('section');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('show');
+      });
+    }, { threshold: 0.1 });
+
+    sections.forEach(section => observer.observe(section));
+  </script>
+</body>
+</html>
